@@ -114,6 +114,11 @@ export default function BookingForm({ hotel, room }: BookingProps) {
               onChange={(e) => setDeparture(e.target.value)}
               aria-invalid={submitted && !!errors.departure}
             />
+            {arrival && (
+              <span className="small">
+                Choose a checkout date after your check-in date.
+              </span>
+            )}
             {submitted && errors.departure && (
               <span role="alert" className="error">
                 {errors.departure}
