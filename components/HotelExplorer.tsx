@@ -75,7 +75,16 @@ export default function HotelExplorer({ hotels, initialCity }: ExplorerProps) {
           ))}
         </div>
       ) : (
-        <p className="panel">Try another city or hotel name.</p>
+        <div className="panel">
+          <h2>No matching hotels</h2>
+          <p className="mt-2">
+            {query.trim() ? <>No hotels match &ldquo;{query.trim()}&rdquo;</> : "No hotels match your filters"}
+            {city ? ` in ${city}.` : "."}
+          </p>
+          <button type="button" className="primary mt-4" onClick={reset}>
+            Show all hotels
+          </button>
+        </div>
       )}
     </>
   );
